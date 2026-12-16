@@ -2,7 +2,7 @@
 
 **A free browser game that teaches how computer networks really work, for complete beginners.**
 
-[**▶ Play it in your browser**](https://wirelight.alsoankit.workers.dev/) · No install, no account, no experience needed.
+[**▶ Play it in your browser**](https://wirelight.app/) · No install, no account, no experience needed.
 
 ![Wirelight's landing page: an old stone palace lit by lanterns](docs/images/landing.jpg)
 
