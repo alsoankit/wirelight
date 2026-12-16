@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0d12" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Title and description: the build sets them from packages/content (scripts/prerender.mjs, 0131). -->
     <title>Wirelight</title>
+    <link rel="canonical" href="https://wirelight.app/" />
     <!-- What a shared link shows (decision 0087). The image is public/og.jpg; links must be absolute. -->
     <meta
       name="description"
@@ -13,10 +15,10 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wirelight" />
-    <meta property="og:title" content="Wirelight" />
+    <meta property="og:title" content="Wirelight: learn how computer networks really work" />
     <meta
       property="og:description"
-      content="Learn how computer networks really work: restore a ruined world, room by room, with real Linux commands."
+      content="A free browser game for complete beginners: you're a repair robot fixing a ruined network, room by room, with real Linux commands."
     />
     <meta property="og:url" content="https://wirelight.app/" />
     <meta property="og:image" content="https://wirelight.app/og.jpg" />
@@ -27,10 +29,10 @@
       content="A lantern-lit town square in Wirelight: house doors around a cobbled square, the keeper in the middle."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Wirelight" />
+    <meta name="twitter:title" content="Wirelight: learn how computer networks really work" />
     <meta
       name="twitter:description"
-      content="Learn how computer networks really work: restore a ruined world, room by room, with real Linux commands."
+      content="A free browser game for complete beginners: you're a repair robot fixing a ruined network, room by room, with real Linux commands."
     />
     <meta name="twitter:image" content="https://wirelight.app/og.jpg" />
     <!-- The loading card: painted before any script runs, hidden once the game has put anything on screen. -->
@@ -70,6 +72,7 @@
       <h1>Wirelight</h1>
       <p>Opening the gate…</p>
     </div>
+    <!-- The build puts the landing page's static HTML in here (scripts/prerender.mjs); the app replaces it. -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

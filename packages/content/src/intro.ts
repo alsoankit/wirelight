@@ -25,13 +25,99 @@ export const landing = {
   },
   enter: "Enter",
   enterHint: "to begin",
-  more: "How it works",
+  more: "What is Wirelight?",
+  /** Search engines and shared links (0131): the page's title and description. */
+  seo: {
+    title: "Wirelight: learn computer networking by playing a free browser game",
+    description:
+      "A free browser game for complete beginners. Fix a ruined computer network room by room with real Linux commands (ip, ping, ip route, tcpdump) and watch every message move. No install, no account.",
+  },
+  /** What it is and who it's for: the first thing under the fold (0131). */
+  about: {
+    title: "What is Wirelight?",
+    body: [
+      "Wirelight is a free game that teaches how computer networks really work, from the very beginning. You play a repair robot in a ruined palace, and the palace is a real network: machines, cables, switches and routers that have stopped passing messages.",
+      "You see every message as a small light moving through the rooms, so you can watch exactly where it goes and where it gets stuck. Then you fix the problem with the same commands people type on real Linux machines, and the room comes back to life.",
+    ],
+    forTitle: "Who it's for",
+    for: [
+      "Complete beginners who have never opened a terminal",
+      "Students starting a networking, Linux or cybersecurity course",
+      "Anyone who has wondered what actually happens when a computer sends a message",
+    ],
+  },
+  /** Pictures from the game, with what each shows (the README's screenshots). */
+  shots: {
+    title: "See it in action",
+    items: [
+      {
+        src: "/shots/room-prologue.jpg",
+        alt: "The Prologue: the robot's first room, with one cable to the kitchen",
+        caption: "Your first room: one cable, one machine at the other end. Press Send and wait for an answer.",
+      },
+      {
+        src: "/shots/room-unplugged.jpg",
+        alt: "A room where messages have stopped arriving, and the player looks at the cable",
+        caption: "Messages have stopped arriving. Find out what broke and get them through again.",
+      },
+      {
+        src: "/shots/room-storm.jpg",
+        alt: "A switch room flooded with copies of the same message",
+        caption: "The halls are flooded with copies of the same message. Find the loop and stop the flood.",
+      },
+      {
+        src: "/shots/room-arp.jpg",
+        alt: "Wrapping a packet in a frame by hand",
+        caption: "Do the network's job by hand: find who has an address and wrap the packet yourself.",
+      },
+      {
+        src: "/shots/room-routers-terminal.jpg",
+        alt: "A router room with the terminal open: ping says the network is unreachable",
+        caption: "Real commands, real output: ping says the network is unreachable until you add the route.",
+      },
+      {
+        src: "/shots/map.jpg",
+        alt: "The map: machines, cables and moving messages seen from above",
+        caption: "The map shows the whole network from above, with every message moving between machines.",
+      },
+    ],
+  },
+  /** A real session (output captured from Linux, packages/shell/test/golden): broken, fixed, working. */
+  terminal: {
+    title: "Real commands, real output",
+    intro:
+      "The terminal in Wirelight behaves like the one on a real Linux machine. What you learn here works on any Linux computer, server or router.",
+    prompt: "root@left:~#",
+    lines: [
+      { command: "ping -c 1 10.0.2.20" },
+      { output: "ping: connect: Network is unreachable" },
+      { command: "ip route add default via 10.0.1.1" },
+      { command: "ping -c 1 10.0.2.20" },
+      {
+        output:
+          "PING 10.0.2.20 (10.0.2.20) 56(84) bytes of data.\n64 bytes from 10.0.2.20: icmp_seq=1 ttl=63 time=0.412 ms\n\n--- 10.0.2.20 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms",
+      },
+    ],
+    commandsTitle: "Commands you'll use",
+    commands: [
+      "ip link",
+      "ip addr",
+      "ip route",
+      "ip neigh",
+      "ping",
+      "traceroute",
+      "tcpdump",
+      "bridge fdb",
+      "dhclient",
+      "sysctl",
+    ],
+  },
   how: {
     title: "How it works",
     steps: [
       {
         title: "A network in ruins",
-        body: "You're a repair robot, waking up inside a ruined palace, the Palace of a Thousand Doors. It is really a computer network: rooms are machines, doors are their network connections where cables plug in, and corridors are the cables.",
+        body: "In the Palace of a Thousand Doors, every room is a machine, every doorway is where a cable plugs in, and every corridor is a cable. In each room, something has stopped the messages.",
       },
       {
         title: "Watch the messages",
@@ -62,6 +148,43 @@ export const landing = {
         body: "Many routers and finding the path, ports and connections, names and the web, and the edges of the network. More floors are on the way.",
       },
     ],
+  },
+  /** Questions a first-time visitor asks (0131); also given to search engines as an FAQ. */
+  faq: {
+    title: "Questions",
+    items: [
+      {
+        q: "Do I need to know anything about networks or Linux?",
+        a: "No. The game starts with a single cable between two machines and teaches every idea before you need it, one new idea per room. Real terms like IP address or router come once you've seen what they do.",
+      },
+      {
+        q: "Is it really free?",
+        a: "Yes. No ads, no account and nothing to buy. Wirelight is open source under the MIT licence.",
+      },
+      {
+        q: "Do I need to install anything?",
+        a: "No. It runs in your browser. The commands run inside the game's own simulated network, built to behave like real Linux, so nothing on your computer changes.",
+      },
+      {
+        q: "Can I play on a phone?",
+        a: "Not yet. You type commands, so you need a keyboard and a laptop or desktop screen.",
+      },
+      {
+        q: "How big is it?",
+        a: "Version 1 has four regions, ten floors and 40 rooms, plus a secret room in each region. Play at your own pace: your progress is saved in your browser.",
+      },
+      {
+        q: "What if I get stuck?",
+        a: "Every room has hints that go from a gentle nudge to the full answer. There's no score, no timer and no way to lose: a mistake just shows you what happened and why.",
+      },
+    ],
+  },
+  footer: {
+    source: "Open source on GitHub",
+    sourceUrl: "https://github.com/alsoankit/wirelight",
+    credits: "Credits",
+    creditsUrl: "https://github.com/alsoankit/wirelight/blob/main/CREDITS.md",
+    licence: "MIT licence",
   },
   closing: "No score, no timer and no way to lose. Trying things is how you learn here.",
 };
