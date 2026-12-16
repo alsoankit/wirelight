@@ -1,4 +1,4 @@
-// A first visit, as a new player: the landing page, the boot screen, the first lines, the path, the
+// A first visit, as a new player: the landing page, the boot screen and its briefing (the path), the first lines, the
 // tour, the Prologue, then on through the debrief into Floor 1. Then a reload: the landing page's main
 // button takes the player back to where they were (ONB-20).
 import { chromium } from "playwright-core";
@@ -17,6 +17,11 @@ await p.click(".landing-main", { timeout: 20000 });
 await p.waitForSelector(".boot", { timeout: 5000 });
 await p.screenshot({ path: `${out}-boot.png` });
 await p.click(".boot");
+// The briefing (0130): who you are and what to do, then the path; it ignores presses as it appears.
+await p.waitForSelector(".briefing", { timeout: 5000 });
+await p.waitForTimeout(500);
+await p.screenshot({ path: `${out}-path.png` });
+await p.click(".briefing .path-options button >> nth=0");
 await p.waitForSelector(".lines", { timeout: 20000 });
 let n = 0;
 while (await p.$(".lines")) {
@@ -25,8 +30,6 @@ while (await p.$(".lines")) {
   n++;
 }
 console.log("sight lines:", n);
-await p.screenshot({ path: `${out}-path.png` });
-await p.click(".path-options button >> nth=0");
 await p.waitForSelector(".tour-card", { timeout: 5000 });
 // However many cards the tour has (intro.ts): Next until it closes.
 for (let i = 0; i < 10 && (await p.$(".tour-card")); i++) {

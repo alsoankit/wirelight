@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // The first visit, as a new player, on the production build (gameplay/onboarding.md): the landing,
-// the boot screen, switching on the message view, the path, the tour, the Prologue won by pressing Send, then on into
+// the boot screen and its briefing with the path, switching on the message view, the tour, the Prologue won by pressing Send, then on into
 // Floor 1 and its first room won by walking to kitchen's room and reading its plate. A reload then
 // goes on from there: Continue opens the next room on the path (ONB-20).
 
@@ -29,19 +29,23 @@ test("a first visit reaches Floor 1 and wins its first room", async ({ page }) =
     .first()
     .click();
 
-  // Switching on: the robot's own lines, until the path choice comes. Not "while a line shows":
-  // between one line and the next nothing shows for a moment, and a slow machine can land in that gap.
+  // The boot screen's briefing (0130): who you are, what to do, and how much you know. The suggested
+  // answer goes in (after a moment: the briefing ignores presses as it appears).
+  const path = page.locator(".briefing .path-options button").first();
+  await expect(path).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(500);
+  await path.click();
+
+  // Switching on: the robot's own lines, then the tour. Not "while a line shows": between one line and
+  // the next nothing shows for a moment, and a slow machine can land in that gap.
   await expect(page.locator(".lines")).toBeVisible({ timeout: 60_000 });
-  const path = page.locator(".path-options button").first();
+  const card = page.locator(".tour-card");
   await expect(async () => {
     if (await page.locator(".lines").isVisible()) await page.locator(".lines button").click();
-    await expect(path).toBeVisible({ timeout: 1_000 });
+    await expect(card).toBeVisible({ timeout: 1_000 });
   }).toPass({ timeout: 120_000 });
-
-  // The path, then the tour.
-  await path.click();
   // However many tour cards there are (three since 0114): Next until the tour is gone.
-  for (let i = 0; i < 10 && (await page.locator(".tour-card").isVisible()); i++)
+  for (let i = 0; i < 10 && (await card.isVisible()); i++)
     await page.locator(".tour-card .panel-actions button:not(.quiet)").click();
   await tidy(page);
 

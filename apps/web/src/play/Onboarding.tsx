@@ -57,16 +57,15 @@ function SightGift() {
   );
 }
 
+/** Only if the briefing (0130) was missed: the same question, asked by the game, not by the robot. */
 function PathChoice() {
   const choosePath = useProgress((s) => s.choosePath);
-  const ask = roomTexts["p.first-message"]?.voice?.find((v) => v.id === "P-PATH-01");
   const ref = useRef<HTMLElement>(null);
   useDialogFocus(ref, { trap: true });
   return (
     <section ref={ref} className="path-choice" role="dialog" aria-modal="true" aria-labelledby="path-ask">
-      <div className="lines-speaker">{ask?.speaker}</div>
       <p className="lines-text" id="path-ask">
-        {ask?.text}
+        {pathChoice.ask}
       </p>
       <div className="path-options">
         {pathChoice.options.map((o) => (

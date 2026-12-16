@@ -13,7 +13,7 @@ import { useProgress } from "./progress/progress";
 const loadPlay = () => import("./play/PlayPage");
 const PlayPage = lazy(() => loadPlay().then((m) => ({ default: m.PlayPage })));
 
-// Going in (0114): the landing fades out; on a first visit the boot screen plays, then the game.
+// Going in (0114, 0130): the landing fades out; on a first visit the boot screen and its briefing, then the game.
 const FADE_MS = 350;
 
 // The rooms and their titles (for the main button) load just after the landing's first paint.
@@ -45,7 +45,8 @@ export function App() {
     setStage("game");
   }, []);
 
-  // Going in (0114): a short fade, then the boot screen on a first visit (not after Skip intro), else the game.
+  // Going in (0114, 0130): a short fade, then on a first visit the boot screen (after Skip intro, only its
+  // briefing: a new player always learns who they are and what to do), else the game.
   const start = useCallback(
     (skipIntro: boolean) => {
       void loadPlay().then((m) => m.preloadRoom());
@@ -54,7 +55,7 @@ export function App() {
       setVolumes(useProgress.getState().settings.volumes);
       void loadManifest().then(() => playMusic("music.landing"));
       setQuick(skipIntro); // Skip intro also skips the tour (ONB-07)
-      const first = !skipIntro && !useProgress.getState().sightGiven;
+      const first = !useProgress.getState().sightGiven;
       setStage("fading");
       setTimeout(() => (first ? setStage("boot") : arrive()), FADE_MS);
     },
@@ -64,7 +65,7 @@ export function App() {
   if (stage === "boot")
     return (
       <StrictMode>
-        <BootScreen onDone={arrive} />
+        <BootScreen onDone={arrive} briefingOnly={quick} />
       </StrictMode>
     );
   if (stage !== "game")

@@ -1,40 +1,109 @@
-import { boot } from "@wirelight/content/intro";
-import { useEffect, useState } from "react";
+import { boot, pathChoice } from "@wirelight/content/intro";
+import type { Path } from "@wirelight/rooms";
+import { useEffect, useRef, useState } from "react";
+import { useDialogFocus } from "../play/focus";
 import { reducedMotion } from "../progress/motion";
+import { useProgress } from "../progress/progress";
 
-// The opening (decision 0114): the robot switching back on. A dark screen, a few system lines one after
-// another, then the game. About five seconds; any key or click goes straight in. Shown once, on a first
-// visit (returning players go straight in). No 3D: the room loads behind it.
+// The opening (0114, 0130): the robot switching back on. A dark screen, a few system lines one after
+// another, then the briefing: who you are, what the palace is, what you're here to do, and how much you
+// already know about networks. Choosing an answer goes in. Any key or click during the system lines
+// jumps to the briefing; the briefing waits for the player. Shown on a first visit (Skip intro starts at
+// the briefing). No 3D: the room loads behind it.
 
 const FIRST_MS = 500;
-const STEP_MS = 850;
-const HOLD_MS = 1200;
+const STEP_MS = 650;
+const HOLD_MS = 700;
+/** The briefing's buttons ignore presses for this long after it appears. */
+const ARM_MS = 400;
 
-export function BootScreen({ onDone }: { onDone: () => void }) {
-  const reduced = reducedMotion();
-  const [shown, setShown] = useState(reduced ? boot.lines.length : 0);
+function Briefing({ onDone }: { onDone: () => void }) {
+  const path = useProgress((s) => s.path);
+  const choosePath = useProgress((s) => s.choosePath);
+  const ref = useRef<HTMLElement>(null);
+  useDialogFocus(ref, { trap: true });
+  // The key or click that jumped here (a Space's keyup, a click's release) must not also answer.
+  const [shownAt] = useState(() => performance.now());
+  const settled = () => performance.now() - shownAt > ARM_MS;
+  return (
+    <section ref={ref} className="briefing" aria-labelledby="briefing-title">
+      <h1 id="briefing-title" className="boot-title">
+        {boot.briefing.title}
+      </h1>
+      {boot.briefing.lines.map((line) => (
+        <p key={line} className="briefing-line">
+          {line}
+        </p>
+      ))}
+      {path ? (
+        <div className="panel-actions">
+          <button type="button" className="briefing-start" data-autofocus="" onClick={() => settled() && onDone()}>
+            {pathChoice.start}
+          </button>
+        </div>
+      ) : (
+        <>
+          <p className="briefing-ask" id="briefing-ask">
+            {pathChoice.ask}
+          </p>
+          <div className="path-options">
+            {pathChoice.options.map((o) => (
+              <button
+                key={o.id}
+                type="button"
+                data-suggested={o.id === "new" ? "yes" : "no"}
+                data-autofocus={o.id === "new" ? "" : undefined}
+                onClick={() => {
+                  if (!settled()) return;
+                  choosePath(o.id as Path);
+                  onDone();
+                }}
+              >
+                <strong>{o.title}</strong>
+                <span>{o.line}</span>
+                {o.id === "new" && <em>{pathChoice.suggested}</em>}
+              </button>
+            ))}
+          </div>
+          <p className="panel-note">{pathChoice.note}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
+export function BootScreen({ onDone, briefingOnly = false }: { onDone: () => void; briefingOnly?: boolean }) {
+  const [shown, setShown] = useState(briefingOnly || reducedMotion() ? boot.lines.length : 0);
+  const [briefing, setBriefing] = useState(briefingOnly);
 
   useEffect(() => {
+    if (briefing) return;
     const done = shown >= boot.lines.length;
     const timer = setTimeout(
-      done ? onDone : () => setShown((n) => n + 1),
+      done ? () => setBriefing(true) : () => setShown((n) => n + 1),
       done ? HOLD_MS : shown === 0 ? FIRST_MS : STEP_MS,
     );
     return () => clearTimeout(timer);
-  }, [shown, onDone]);
+  }, [shown, briefing]);
 
+  // During the system lines, any key or click jumps to the briefing (it never skips the briefing itself).
   useEffect(() => {
-    window.addEventListener("keydown", onDone);
-    window.addEventListener("pointerdown", onDone);
-    return () => {
-      window.removeEventListener("keydown", onDone);
-      window.removeEventListener("pointerdown", onDone);
+    if (briefing) return;
+    const jump = () => {
+      setShown(boot.lines.length);
+      setBriefing(true);
     };
-  }, [onDone]);
+    window.addEventListener("keydown", jump);
+    window.addEventListener("pointerdown", jump);
+    return () => {
+      window.removeEventListener("keydown", jump);
+      window.removeEventListener("pointerdown", jump);
+    };
+  }, [briefing]);
 
   return (
-    <div className="boot" role="status" aria-live="polite" aria-label={boot.title}>
-      <div className="boot-lines">
+    <div className="boot" data-stage={briefing ? "briefing" : "lines"}>
+      <div className="boot-lines" role="status" aria-live="polite" aria-label={boot.title}>
         <p className="boot-title">{boot.title}</p>
         {boot.lines.slice(0, shown).map((line) => (
           <p key={line.label} className="boot-line">
@@ -44,7 +113,7 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
           </p>
         ))}
       </div>
-      <p className="boot-skip">{boot.skip}</p>
+      {briefing ? <Briefing onDone={onDone} /> : <p className="boot-skip">{boot.skip}</p>}
     </div>
   );
 }

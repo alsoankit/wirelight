@@ -44,6 +44,7 @@ export function LandingPage({ main, onStart, fading = false }: Props) {
         <div className="landing-intro">
           <h1 className="landing-name">{landing.name}</h1>
           <p className="landing-headline">{landing.headline}</p>
+          <p className="landing-premise">{landing.premise}</p>
           <ul className="landing-facts">
             {landing.facts.map((f) => (
               <li key={f}>{f}</li>

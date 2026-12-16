@@ -1,6 +1,6 @@
 import type { RoomText } from "./types";
 
-/** floors/prologue.md, word for word. */
+/** floors/prologue.md; the opening lines as 0130 shortened them. */
 export const firstMessage: RoomText = {
   title: "Wake Up and Say Hello",
   mission:
@@ -68,22 +68,20 @@ export const firstMessage: RoomText = {
     "Keyboard shortcuts",
   ],
   voice: [
-    { id: "P-GIFT-01", speaker: "You", text: "Power's back. I'm awake. How long was I switched off?" },
+    {
+      id: "P-GIFT-01",
+      speaker: "You",
+      text: "Power's back. This is the room I shut down in, and the machines here have stopped talking to each other.",
+    },
     {
       id: "P-GIFT-02",
       speaker: "You",
-      text: "This is the room I shut down in. Everything's dark, and the machines have stopped talking to each other.",
+      text: "I can't see their messages yet: my message view is off. Switching it on.",
     },
     {
       id: "P-GIFT-03",
       speaker: "You",
-      text: "My message view is still off, so the messages on these cables are invisible to me. Switching it on.",
+      text: "There. Messages are the small lights moving along the corridors. Where they go, and where they stop, shows me what's wrong.",
     },
-    {
-      id: "P-GIFT-04",
-      speaker: "You",
-      text: "There. Messages show up as small lights moving through the rooms and corridors. Where they go, and where they stop, will tell me what's wrong.",
-    },
-    { id: "P-PATH-01", speaker: "You", text: "Before I start: how much do I already know about networks?" },
   ],
 };

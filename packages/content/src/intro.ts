@@ -9,6 +9,8 @@ import { regions } from "./floors";
 export const landing = {
   name: "Wirelight",
   headline: "Learn how computer networks really work, by bringing one back to life.",
+  /** Who you are and what you do, in one line, under the headline (0130). */
+  premise: "You're a repair robot in a ruined palace that is really a computer network. Fix it, one room at a time.",
   facts: ["Real Linux commands", "No experience needed", "Free, in your browser"],
   explore: "Enter the palace",
   /** Returning players: `Continue: <room title>` (0044). */
@@ -75,6 +77,14 @@ export const boot = {
     { label: "Terminal", state: "offline", tone: "warn" },
   ],
   skip: "Press any key to skip",
+  briefing: {
+    title: "Your mission",
+    lines: [
+      "You are a repair robot, and you've just woken up in a ruined palace.",
+      "The palace is really a computer network. Every room is a machine. Every doorway is where a cable plugs in. Every corridor is a cable.",
+      "The machines have stopped talking to each other. Your job is to fix the network, one room at a time.",
+    ],
+  },
 } as const;
 
 /** What a tour card spotlights on the real screen. */
@@ -91,7 +101,7 @@ export const tour = {
   cards: [
     {
       title: "Click anything",
-      body: "Every room is a machine, and every door is where a cable plugs in. Click anything to look at it closely, like this plate. [[Esc]] steps back. Nothing breaks for good, and there's no timer.",
+      body: "Click anything to look at it closely, like the plate on this doorway. [[Esc]] steps back. Nothing breaks for good, and there's no timer.",
       target: "plate",
     },
     {
@@ -113,8 +123,14 @@ export const tour = {
   dontShow: "Don't show this again",
 };
 
-/** Choosing your path (ONB-11..13, 0009): asked once, right after the gift of sight. */
+/**
+ * Choosing your path (ONB-11..13, 0009): asked once, by the game in its own voice (0130), at the end of
+ * the briefing; in the first room only if the briefing was missed.
+ */
 export const pathChoice = {
+  ask: "How much do you already know about networks?",
+  /** On the briefing when the path is already chosen (Replay intro). */
+  start: "Start",
   options: [
     { id: "new", title: "New to networking", line: "I'm curious but know nothing." },
     { id: "little", title: "Know a little", line: "I've heard of IP addresses and routers." },
@@ -124,5 +140,5 @@ export const pathChoice = {
   note: "You can change this anytime in Settings.",
 } as const;
 
-/** The gift of sight (ONB-08..10): its spoken lines are the Prologue's voice lines P-GIFT-01…04. */
+/** Switching on the message view (ONB-08..10, 0108): its spoken lines are the Prologue's voice lines P-GIFT-01…03. */
 export const sightGift = { accept: "Switch on message view" };
