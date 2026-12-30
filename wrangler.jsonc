@@ -5,6 +5,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wirelight",
   "compatibility_date": "2026-10-01",
+  // Only wirelight.app serves the game: no second copy on <name>.workers.dev for search engines to find.
+  "workers_dev": false,
   "assets": {
     "directory": "./apps/web/dist",
     "not_found_handling": "single-page-application"
