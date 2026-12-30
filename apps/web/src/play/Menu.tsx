@@ -1,6 +1,7 @@
 import {
   cards,
   commandMemories,
+  feedbackUrl,
   floors,
   guide,
   pathChoice,
@@ -242,14 +243,23 @@ function Choice<T extends string | number>({
   );
 }
 
+/** The feedback form's address, with the room the player is in for its hidden `room` field (0132). */
+function feedbackLink(room: string | null | undefined): string {
+  if (!room) return feedbackUrl;
+  const url = new URL(feedbackUrl);
+  url.searchParams.set("room", room);
+  return url.toString();
+}
+
 /** Settings in UI-17's order: path, graphics, volumes and voices, captions, error subtitles, motion,
- * text size, replay intro, then the account (optional sign-in, the play-log switch) and the privacy note. */
+ * text size, replay intro, feedback (0132), then the account (optional sign-in, the play-log switch) and the privacy note. */
 function Settings() {
   const path = useProgress((s) => s.path ?? "new");
   const choosePath = useProgress((s) => s.choosePath);
   const replayIntro = useProgress((s) => s.replayIntro);
   const settings = useProgress((s) => s.settings);
   const set = useProgress((s) => s.setSettings);
+  const current = useProgress((s) => s.current);
   const m = voice.menu;
   return (
     <div className="settings">
@@ -336,6 +346,13 @@ function Settings() {
         <button type="button" className="quiet" onClick={replayIntro}>
           {voice.menu.replayIntro}
         </button>
+      </div>
+      <h3>{m.feedback.title}</h3>
+      <p className="panel-note">{m.feedback.text}</p>
+      <div className="panel-actions">
+        <a className="quiet" href={feedbackLink(current)} target="_blank" rel="noopener">
+          {m.feedback.link}
+        </a>
       </div>
       <AccountSettings />
       <h3>{m.privacy.title}</h3>

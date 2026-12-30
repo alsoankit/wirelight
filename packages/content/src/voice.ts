@@ -441,6 +441,12 @@ export const voice = {
     motion: { title: "Motion", system: "Follow my system", reduced: "Reduced", full: "Full" },
     quality: { title: "Graphics", auto: "Automatic", high: "High", medium: "Medium", low: "Low", simple: "Simple" },
     replayIntro: "Replay intro",
+    /** Feedback (0132): a link to the outside form; nothing is sent unless the player fills it in. */
+    feedback: {
+      title: "Feedback",
+      text: "Found a bug, got stuck or have an idea? Tell us in a short form. It needs no account and opens in a new tab (the form is run by Tally).",
+      link: "Share feedback",
+    },
     /** Captions (UI-17): every spoken line is always written out; this sets how large. */
     captions: { title: "Captions", standard: "Standard", large: "Large" },
     /** Signing in (Settings, account/AccountSettings.tsx): optional, by an emailed link, only for play logs. */

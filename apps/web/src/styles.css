@@ -1289,7 +1289,7 @@ body:has(.console[data-open="yes"]) .panel {
   margin-top: 10px;
 }
 
-.panel-actions button {
+.panel-actions :is(button, a) {
   padding: 7px 12px;
   border: 1px solid var(--amber);
   border-radius: 8px;
@@ -1306,7 +1306,11 @@ body:has(.console[data-open="yes"]) .panel {
   font-style: italic;
 }
 
-.panel-actions button.quiet {
+.panel-actions a {
+  text-decoration: none;
+}
+
+.panel-actions :is(button, a).quiet {
   border-color: var(--glass-border);
   background: none;
 }

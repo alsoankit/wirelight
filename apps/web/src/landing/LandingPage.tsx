@@ -1,4 +1,4 @@
-import { landing } from "@wirelight/content/intro";
+import { feedbackUrl, landing } from "@wirelight/content/intro";
 import { useEffect, useState } from "react";
 import { onPhone } from "./phone";
 
@@ -189,6 +189,10 @@ export function LandingPage({ main, onStart, fading = false }: Props) {
       </section>
 
       <footer className="landing-footer">
+        <a href={feedbackUrl} target="_blank" rel="noopener">
+          {landing.footer.feedback}
+        </a>
+        <span aria-hidden="true">·</span>
         <a href={landing.footer.sourceUrl}>{landing.footer.source}</a>
         <span aria-hidden="true">·</span>
         <a href={landing.footer.creditsUrl}>{landing.footer.credits}</a>

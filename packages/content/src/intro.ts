@@ -180,6 +180,7 @@ export const landing = {
     ],
   },
   footer: {
+    feedback: "Share feedback",
     source: "Open source on GitHub",
     sourceUrl: "https://github.com/alsoankit/wirelight",
     credits: "Credits",
@@ -188,6 +189,12 @@ export const landing = {
   },
   closing: "No score, no timer and no way to lose. Trying things is how you learn here.",
 };
+
+/**
+ * The feedback form (0132): a Tally form, outside the game, opened in a new tab. Its hidden field
+ * `room` gets the player's current room from the Menu link, so a report says where it came from.
+ */
+export const feedbackUrl = "https://tally.so/r/PRlvqQ";
 
 /** The opening (0114): the robot switching back on, a few system lines before the first room. */
 export const boot = {
