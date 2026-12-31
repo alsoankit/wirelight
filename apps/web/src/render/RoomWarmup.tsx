@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Camera, Object3D, Scene } from "three";
 import { useSession } from "../engine/store";
 import { preloadNeighbours } from "../world/room/preloadNext";
-import { loadingBegin, loadingCancel, loadingDone, loadingProgress } from "./loading";
+import { loadingBegin, loadingCancel, loadingDone, loadingProgress, swapsBehindVeil } from "./loading";
 
 // Entering a room without the freeze (tech/rendering.md, loading; perf pass 2026-10-13).
 //
@@ -96,14 +96,20 @@ type Shown = { roomId: string | null; here: string | null };
 /**
  * The room and machine to draw. Walking to another machine in the same room is held back for two
  * frames while the veil goes up, so the swap (and its one-off work) happens out of sight. A new room
- * (a load) swaps at once, as before.
+ * (a load) swaps at once, as before, and so does a corridor. A corridor also lifts a veil still up
+ * from a room left before it was ready: that room's warm-up is gone, and nothing else would.
  */
 export function useShownRoom(): Shown {
   const roomId = useSession((s) => s.roomId);
   const here = useSession((s) => s.here);
   const canvas = useThree((s) => s.gl.domElement);
   const [shown, setShown] = useState<Shown>({ roomId, here });
-  const walking = shown.roomId === roomId && shown.here !== here && !!shown.here && !!here;
+  const inCorridor = useSession((s) => !!s.corridor);
+  const walking = swapsBehindVeil(shown, { roomId, here }, inCorridor);
+
+  useEffect(() => {
+    if (inCorridor) liftVeil(canvas);
+  }, [inCorridor, canvas]);
 
   useEffect(() => {
     if (!walking) return;

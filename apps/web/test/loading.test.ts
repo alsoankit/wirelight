@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { loadingBegin, loadingCancel, loadingDone, loadingProgress, useLoading } from "../src/render/loading";
+import {
+  loadingBegin,
+  loadingCancel,
+  loadingDone,
+  loadingProgress,
+  swapsBehindVeil,
+  useLoading,
+} from "../src/render/loading";
 
 // The tests run in Node: hand the module a window whose timers are the (faked) global ones.
 beforeEach(() => {
@@ -58,5 +65,23 @@ describe("loading screen", () => {
     expect(useLoading.getState().progress).toBe(0.6);
     loadingProgress(2);
     expect(useLoading.getState().progress).toBe(1);
+  });
+});
+
+describe("the veil between rooms", () => {
+  const at = (here: string | null, roomId = "f4.boss-storm") => ({ roomId, here });
+
+  it("covers a walk to another machine's room", () => {
+    expect(swapsBehindVeil(at("observatory"), at("hall-a"), false)).toBe(true);
+  });
+
+  it("never covers a corridor: nothing there would lift it", () => {
+    expect(swapsBehindVeil(at("observatory"), at("hall-a"), true)).toBe(false);
+  });
+
+  it("stays out of a load and of staying put", () => {
+    expect(swapsBehindVeil(at("observatory"), at("observatory"), false)).toBe(false);
+    expect(swapsBehindVeil(at("observatory", "f4.spare-cable"), at("hall-a"), false)).toBe(false);
+    expect(swapsBehindVeil(at(null), at("hall-a"), false)).toBe(false);
   });
 });
